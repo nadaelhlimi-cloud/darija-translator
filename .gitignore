@@ -1,0 +1,21 @@
+# Secret : the Gemini API key must NEVER be pushed to GitHub
+gemini.properties
+.env
+
+# Build / IDE
+target/
+.idea/
+*.iml
+
+# Node / Expo
+node_modules/
+.expo/
+
+# Python
+__pycache__/
+
+# script used only once to publish on github
+publier_github.bat
+
+# personal revision notes (not part of the project)
+EXPLICATION_VALIDATION.md

@@ -1,0 +1,31 @@
+# tests of my service (open this file in intellij and click on the green arrow)
+# wildfly must be started before
+
+### 1. GET (public, no password) -> 200 "Darija Translator is running"
+GET http://localhost:8080/darija-translator-service/api/translator
+
+### 2. translate without password -> 401 Unauthorized
+POST http://localhost:8080/darija-translator-service/api/translator/translate
+Content-Type: text/plain
+
+Good morning
+
+### 3. translate with basic auth (test / Test@1234) -> 200 + the darija translation
+POST http://localhost:8080/darija-translator-service/api/translator/translate
+Content-Type: text/plain; charset=UTF-8
+Authorization: Basic test Test@1234
+
+Good morning my friend, how are you today?
+
+### 4. bonus : darija -> english with basic auth -> 200 + the english translation
+POST http://localhost:8080/darija-translator-service/api/translator/to-english
+Content-Type: text/plain; charset=UTF-8
+Authorization: Basic test Test@1234
+
+كيداير؟ بغيت نمشي للبحر
+
+### 5. darija -> english without password -> 401
+POST http://localhost:8080/darija-translator-service/api/translator/to-english
+Content-Type: text/plain
+
+salam

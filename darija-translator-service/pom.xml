@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>ma.project</groupId>
+    <artifactId>darija-translator-service</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <name>darija-translator-service</name>
+    <!-- war = a web application that we deploy on wildfly -->
+    <packaging>war</packaging>
+
+    <properties>
+        <!-- UTF-8 for the arabic letters in the code -->
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.release>17</maven.compiler.release>
+    </properties>
+
+    <dependencies>
+        <!-- jakarta EE (REST, JSON...) -->
+        <!-- provided = wildfly already has it, so it is not put in the war -->
+        <dependency>
+            <groupId>jakarta.platform</groupId>
+            <artifactId>jakarta.jakartaee-api</artifactId>
+            <version>11.0.0</version>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <!-- the name of the war = the name in the url : http://localhost:8080/darija-translator-service/... -->
+        <finalName>darija-translator-service</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-war-plugin</artifactId>
+                <version>3.5.1</version>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!-- bonus : embedded container (wildfly bootable jar) -->
+    <!-- with this profile, maven makes ONE jar file with wildfly inside + my application -->
+    <!-- build it : mvn package -Pbootable   then run it : java -jar target/darija-translator-service-bootable.jar -->
+    <profiles>
+        <profile>
+            <id>bootable</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.wildfly.plugins</groupId>
+                        <artifactId>wildfly-jar-maven-plugin</artifactId>
+                        <version>13.0.0.Final</version>
+                        <configuration>
+                            <!-- the same wildfly version as my server -->
+                            <feature-packs>
+                                <feature-pack>
+                                    <location>org.wildfly:wildfly-galleon-pack:42.0.0.Final</location>
+                                </feature-pack>
+                            </feature-packs>
+                            <!-- only the parts of wildfly that my service needs : rest + security -->
+                            <layers>
+                                <layer>jaxrs-server</layer>
+                                <layer>elytron</layer>
+                            </layers>
+                            <!-- keep the same url : http://localhost:8080/darija-translator-service/... (not ROOT) -->
+                            <context-root>false</context-root>
+                            <!-- the test user (test / Test@1234, role user) for the basic authentication -->
+                            <extra-server-content-dirs>
+                                <extra-content>bootable-jar</extra-content>
+                            </extra-server-content-dirs>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <goals>
+                                    <goal>package</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

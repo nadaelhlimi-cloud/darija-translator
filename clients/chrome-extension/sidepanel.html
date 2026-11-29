@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Darija Translator</title>
+  <!-- the style of the panel : moroccan colors (green and red) -->
+  <style>
+    body { margin: 0; font-family: "Segoe UI", Arial, sans-serif; background: #f4f6f5; color: #1f2933; }
+    header { display: flex; align-items: center; gap: 10px; padding: 14px 16px; background: #006233; color: white; }
+    header img { width: 34px; height: 34px; background: white; border-radius: 9px; padding: 2px; }
+    header h1 { margin: 0; font-size: 18px; }
+    header p { margin: 0; font-size: 12px; opacity: 0.85; }
+    main { padding: 14px 16px; }
+    label { display: block; font-size: 12px; font-weight: bold; color: #52606d; margin: 6px 0; text-transform: uppercase; }
+    textarea { width: 100%; box-sizing: border-box; height: 110px; padding: 10px; font-size: 14px; font-family: inherit;
+               border: 1px solid #cbd2d9; border-radius: 10px; resize: vertical; background: white; }
+    textarea:focus { outline: none; border-color: #006233; }
+    .buttons { display: flex; gap: 8px; margin: 10px 0 16px; }
+    button { border: none; border-radius: 10px; padding: 9px 14px; font-size: 14px; cursor: pointer; font-family: inherit; }
+    #translate { flex: 1; background: #006233; color: white; font-weight: bold; }
+    #translate:hover { background: #004d28; }
+    #mic, #speak { background: white; color: #006233; border: 1px solid #006233; }
+    #mic:hover, #speak:hover { background: #e6f2ec; }
+    #result { min-height: 60px; padding: 14px; background: white; border-radius: 10px; border-right: 5px solid #c1272d;
+              font-size: 22px; line-height: 1.7; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+    #speak { margin-top: 10px; }
+    #status { color: #c1272d; font-size: 13px; }
+    #direction { width: 100%; margin-bottom: 12px; padding: 9px; font-size: 14px; border: 1px solid #006233;
+                 border-radius: 10px; background: white; color: #006233; font-family: inherit; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="icons/icon48.png" alt="">
+    <div>
+      <h1>Darija Translator</h1>
+      <p>English ⇄ الدارجة المغربية</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- choose the direction of the translation -->
+    <select id="direction">
+      <option value="to-darija">English → Darija</option>
+      <option value="to-english">Darija → English</option>
+    </select>
+
+    <!-- the text to translate (pasted automatically or written by the user) -->
+    <label for="text" id="sourceLabel">English</label>
+    <textarea id="text" placeholder="Select a text in the page or write here"></textarea>
+    <div class="buttons">
+      <button id="translate">Translate</button>
+      <button id="mic">🎤 Speak</button>
+    </div>
+
+    <!-- the translation, rtl = right to left for arabic -->
+    <label id="resultLabel">Darija</label>
+    <div id="result" dir="rtl"></div>
+    <button id="speak">🔊 Read aloud</button>
+    <!-- messages for the user (errors) -->
+    <p id="status"></p>
+  </main>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

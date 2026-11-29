@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1">
+
+    <!-- this activates @RolesAllowed in my REST class -->
+    <context-param>
+        <param-name>resteasy.role.based.security</param-name>
+        <param-value>true</param-value>
+    </context-param>
+
+    <!-- the translations (POST /api/translator/translate and /to-english) are protected -->
+    <!-- only the users with the role "user" can use them -->
+    <security-constraint>
+        <web-resource-collection>
+            <web-resource-name>Translate</web-resource-name>
+            <url-pattern>/api/translator/translate</url-pattern>
+            <url-pattern>/api/translator/to-english</url-pattern>
+            <http-method>POST</http-method>
+        </web-resource-collection>
+        <auth-constraint>
+            <role-name>user</role-name>
+        </auth-constraint>
+    </security-constraint>
+
+    <!-- basic authentication : the client sends a username and a password -->
+    <!-- the users are created with add-user.bat in wildfly (ApplicationRealm) -->
+    <login-config>
+        <auth-method>BASIC</auth-method>
+        <realm-name>ApplicationRealm</realm-name>
+    </login-config>
+    <!-- the role used in my project -->
+    <security-role>
+        <role-name>user</role-name>
+    </security-role>
+</web-app>
