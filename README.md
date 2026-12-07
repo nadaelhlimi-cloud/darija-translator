@@ -2,6 +2,12 @@
 
 mini project 2 - web services (master wisd)
 
+## video demo
+
+[![darija translator - live demo](https://img.youtube.com/vi/aiEuok_6yMY/maxresdefault.jpg)](https://youtu.be/aiEuok_6yMY)
+
+watch the demo here : https://youtu.be/aiEuok_6yMY
+
 this project is a rest web service that translate english text to moroccan darija.
 bonus : it can also translate darija to english.
 the translation is made by gemini (google llm).
